@@ -13,7 +13,7 @@
 ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Course:** BTAM531 – Artificial Intelligence | **Assessment:** CIA-3 – Design and Development of an Intelligent AI Agent
+
 
 ---
 
