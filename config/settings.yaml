@@ -1,0 +1,29 @@
+scoring:
+  weights:
+    distance: 0.30
+    price: 0.25
+    availability: 0.20
+    vehicle_match: 0.15
+    demand_risk: 0.10
+  top_k: 5
+
+constraints:
+  max_distance_m: 1500
+  max_price_per_hour: 200
+
+demand:
+  thresholds:
+    low_max: 0.40
+    medium_max: 0.75
+  model_path: models/demand_model.pkl
+  meta_path: models/demand_model_meta.json
+
+data:
+  seed: 42
+  n_lots: 12
+  history_days: 90
+  parking_csv_path: data/parking_data.csv
+  history_csv_path: data/historical_occupancy.csv
+
+database:
+  path: database/parking.db

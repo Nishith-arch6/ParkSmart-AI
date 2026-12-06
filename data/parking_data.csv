@@ -1,0 +1,13 @@
+lot_id,name,area,latitude,longitude,total_slots,occupied_slots,available_slots,price_per_hour,distance_m,vehicle_types,dedicated_bays,is_open
+1,City Mall Lot A,City Center Mall,12.9718,77.5946,120,86,34,40.0,120.0,"car,bike,ev","car,ev",1
+2,Metro Plaza Garage,City Center Mall,12.9731,77.596,90,69,21,30.0,250.0,"car,bike,suv","car,bike",1
+3,Central Atrium Deck,City Center Mall,12.9704,77.5931,70,43,27,55.0,85.0,"car,ev,suv","car,ev,suv",1
+4,North Gate Campus Lot,University Campus,12.981,77.589,160,26,134,15.0,180.0,"car,bike,ev","bike,car",1
+5,Engineering Block Bay,University Campus,12.9825,77.5912,100,33,67,20.0,110.0,"car,bike",bike,1
+6,Library Visitor Parking,University Campus,12.9794,77.5872,60,8,52,25.0,320.0,"car,bike,ev,suv","car,ev",1
+7,Hospital Main OPD Lot,General Hospital,12.9652,77.602,140,81,59,30.0,95.0,"car,bike,ev,suv","car,suv",1
+8,Emergency Wing Annex,General Hospital,12.9665,77.6038,50,35,15,50.0,60.0,"car,suv,ev","car,ev",1
+9,Medical Plaza Parking,General Hospital,12.9638,77.6001,110,59,51,20.0,390.0,"car,bike","car,bike",1
+10,Station Road Complex,Commercial Hub,12.9762,77.6085,150,41,109,20.0,400.0,"car,bike,suv","car,bike",1
+11,Tech Park Tower B,Commercial Hub,12.9778,77.6104,180,66,114,45.0,150.0,"car,bike,ev,suv","car,ev",1
+12,Market Square Lot,Commercial Hub,12.9746,77.6069,80,26,54,35.0,270.0,"car,bike",bike,1

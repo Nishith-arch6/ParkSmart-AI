@@ -1,0 +1,101 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-06T10:07:06+00:00",
+  "seed": 42,
+  "train_rows": 41448,
+  "test_rows": 10368,
+  "best_params": {
+    "clf__max_depth": 16,
+    "clf__min_samples_leaf": 2,
+    "clf__n_estimators": 150
+  },
+  "cv_best_macro_f1": 0.8667,
+  "metrics": {
+    "accuracy": 0.9061,
+    "macro_f1": 0.8747,
+    "baseline_majority_class": "Low",
+    "baseline_accuracy": 0.5748,
+    "baseline_macro_f1": 0.2433
+  },
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "confusion_matrix": [
+    [
+      5604,
+      356,
+      0
+    ],
+    [
+      220,
+      2905,
+      316
+    ],
+    [
+      0,
+      82,
+      885
+    ]
+  ],
+  "features": [
+    "lot_id",
+    "hour_sin",
+    "hour_cos",
+    "minute_sin",
+    "minute_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "lot_capacity",
+    "lag_occupancy_1h",
+    "rolling_mean_3h"
+  ],
+  "top_features": [
+    {
+      "feature": "lag_occupancy_1h",
+      "importance": 0.3465
+    },
+    {
+      "feature": "rolling_mean_3h",
+      "importance": 0.2378
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.1133
+    },
+    {
+      "feature": "is_peak_hour",
+      "importance": 0.0975
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.0685
+    },
+    {
+      "feature": "lot_capacity",
+      "importance": 0.03
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0289
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0157
+    },
+    {
+      "feature": "lot_id_8",
+      "importance": 0.0142
+    },
+    {
+      "feature": "lot_id_7",
+      "importance": 0.0065
+    }
+  ],
+  "thresholds": {
+    "low_max": 0.4,
+    "medium_max": 0.75
+  }
+}

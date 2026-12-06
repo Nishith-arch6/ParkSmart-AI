@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+
+# Generated runtime artifacts
+database/*.db
+database/*.db-journal
+data/*.db
+models/*.pkl
+*.tsbuildinfo
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+
+# Environment secrets (keep .env.example files tracked)
+.env
+.env.local
+frontend/.env
+frontend/.env.local
+!.env.example
+!frontend/.env.example
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
