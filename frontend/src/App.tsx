@@ -703,6 +703,15 @@ export default function App() {
                 onAreaChange={setArea}
                 onOccupy={(id) => void handleOccupy(id)}
                 onSimulateFull={(id) => void handleSimulateFull(id)}
+                onReserveLot={(lotId, _name, distM) =>
+                  requestReservation(
+                    {
+                      placeId: `sqlite_lot:${lotId}`,
+                      distanceLabel: `${distM} m`,
+                    },
+                    "map",
+                  )
+                }
               />
             )}
 

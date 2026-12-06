@@ -105,8 +105,8 @@ export function BookingConfirmationModal({
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
             <div>
               <p className="font-semibold text-emerald-300">
-                Your parking slot has been successfully reserved. No online payment is required at
-                this stage.
+                Your parking reservation has been successfully confirmed. No online payment is
+                required at this stage.
               </p>
               <p className="mt-0.5 text-xs text-emerald-200/80">
                 Present this QR code or Booking ID at the facility gate. Reserved for{" "}
@@ -187,7 +187,7 @@ export function BookingConfirmationModal({
           <div className="grid gap-2.5 pt-1 sm:grid-cols-2 lg:grid-cols-4">
             <Button variant="emerald" onClick={onGoToMyBookings}>
               <ListChecks className="h-4 w-4" />
-              View Booking
+              View My Bookings
             </Button>
             <Button onClick={() => onGetDirections(booking)}>
               <Navigation className="h-4 w-4" />

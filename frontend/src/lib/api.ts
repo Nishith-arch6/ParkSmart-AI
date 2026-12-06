@@ -27,20 +27,33 @@ import type {
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-    ...init,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+      ...init,
+    });
+  } catch {
+    throw new Error(
+      "Unable to connect to the ParkSmart AI backend server. Ensure FastAPI is running.",
+    );
+  }
 
   if (!response.ok) {
     let message = `Request failed (${response.status})`;
     try {
-      const errBody = (await response.json()) as { detail?: string };
-      if (errBody.detail) {
+      const errBody = (await response.json()) as {
+        detail?: string | Array<{ msg?: string; loc?: unknown[] }>;
+      };
+      if (typeof errBody.detail === "string" && errBody.detail.trim()) {
         message = errBody.detail;
+      } else if (Array.isArray(errBody.detail) && errBody.detail.length > 0) {
+        message = errBody.detail
+          .map((item) => item.msg ?? "Invalid request input.")
+          .join("; ");
       }
     } catch {
       // keep default error text

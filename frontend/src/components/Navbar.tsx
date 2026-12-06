@@ -41,7 +41,7 @@ interface NavbarProps {
 const BASE_NAV_ITEMS: { id: AppView; label: string; icon: typeof Compass; adminOnly?: boolean }[] = [
   { id: "landing", label: "Overview", icon: Compass },
   { id: "explore", label: "Explore Bengaluru", icon: MapPin },
-  { id: "dashboard", label: "Driver AI", icon: CarFront },
+  { id: "dashboard", label: "Find & Reserve", icon: CarFront },
   { id: "map", label: "Live Map", icon: Map },
   { id: "bookings", label: "My Bookings", icon: CalendarCheck },
   { id: "admin", label: "Admin & ML", icon: BarChart3, adminOnly: true },

@@ -118,24 +118,28 @@ export function ReservationModal({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const entryIso = useMemo(
-    () => new Date(`${entryDate}T${entryTime}:00`).toISOString(),
-    [entryDate, entryTime],
-  );
-  const exitIso = useMemo(
-    () => new Date(`${exitDate}T${exitTime}:00`).toISOString(),
-    [exitDate, exitTime],
-  );
+  const toSafeIso = (dateStr: string, timeStr: string): string | null => {
+    if (!dateStr || !timeStr) return null;
+    const dt = new Date(`${dateStr}T${timeStr}:00`);
+    return Number.isFinite(dt.getTime()) ? dt.toISOString() : null;
+  };
+
+  const entryIso = useMemo(() => toSafeIso(entryDate, entryTime), [entryDate, entryTime]);
+  const exitIso = useMemo(() => toSafeIso(exitDate, exitTime), [exitDate, exitTime]);
 
   const loadSlots = useCallback(async () => {
     setLoading(true);
     setErrorMsg(null);
     setUnavailableInventory(false);
+    const hasValidWindow =
+      entryIso !== null &&
+      exitIso !== null &&
+      new Date(exitIso).getTime() > new Date(entryIso).getTime();
     try {
       const data = await api.getFacilitySlots({
         placeId,
-        entryTime: entryIso,
-        exitTime: exitIso,
+        entryTime: hasValidWindow ? (entryIso ?? undefined) : undefined,
+        exitTime: hasValidWindow ? (exitIso ?? undefined) : undefined,
       });
       setFacilityData(data);
     } catch (err) {
@@ -182,11 +186,12 @@ export function ReservationModal({
   }, [facilityData, vehicleType, selectedSlot]);
 
   const durationHours = useMemo(() => {
-    const start = new Date(`${entryDate}T${entryTime}:00`).getTime();
-    const end = new Date(`${exitDate}T${exitTime}:00`).getTime();
+    if (!entryIso || !exitIso) return 0;
+    const start = new Date(entryIso).getTime();
+    const end = new Date(exitIso).getTime();
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return 0;
     return Math.max(0.25, (end - start) / 3600000);
-  }, [entryDate, entryTime, exitDate, exitTime]);
+  }, [entryIso, exitIso]);
 
   const estimatedFee = useMemo(() => {
     if (!selectedSlot || durationHours <= 0) return 0;
@@ -209,12 +214,12 @@ export function ReservationModal({
       });
       return;
     }
-    if (!selectedSlot) {
-      setErrorMsg("Please select an available parking slot compatible with your vehicle.");
+    if (!entryIso || !exitIso || durationHours <= 0) {
+      setErrorMsg("Please select valid entry and exit dates and times (exit must be after entry).");
       return;
     }
-    if (durationHours <= 0) {
-      setErrorMsg("Expected exit date & time must be after entry date & time.");
+    if (!selectedSlot) {
+      setErrorMsg("Please select an available parking slot compatible with your vehicle.");
       return;
     }
     setSubmitting(true);
@@ -301,7 +306,7 @@ export function ReservationModal({
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
               <div>
                 <p className="font-semibold text-amber-300">
-                  UNKNOWN Availability · Online Booking Not Available
+                  UNKNOWN Availability · Online booking unavailable
                 </p>
                 <p className="mt-1 text-xs text-amber-200/85">
                   This location is a public OpenStreetMap / quiet inner-road spot without managed or

@@ -17,6 +17,7 @@ interface ParkingMapProps {
   onAreaChange: (area: string) => void;
   onOccupy: (lotId: number) => void;
   onSimulateFull: (lotId: number) => void;
+  onReserveLot?: (lotId: number, lotName: string, distanceM: number) => void;
   compact?: boolean;
 }
 
@@ -83,6 +84,7 @@ export function ParkingMap({
   onAreaChange,
   onOccupy,
   onSimulateFull,
+  onReserveLot,
   compact = false,
 }: ParkingMapProps) {
   const [focusCoords, setFocusCoords] = useState<[number, number] | null>(null);
@@ -215,14 +217,23 @@ export function ParkingMap({
                           <span>Dist: {lot.distance_m} m</span>
                           <span>Demand: {lot.demand?.level ?? "N/A"}</span>
                         </div>
-                        <div className="flex gap-1.5 pt-1">
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {isAvailable && onReserveLot && (
+                            <button
+                              type="button"
+                              onClick={() => onReserveLot(lot.lot_id, lot.name, lot.distance_m)}
+                              className="flex-1 rounded bg-emerald-500 px-2 py-1 font-semibold text-slate-950 hover:bg-emerald-400"
+                            >
+                              Reserve Slot
+                            </button>
+                          )}
                           {isAvailable && (
                             <button
                               type="button"
                               onClick={() => onOccupy(lot.lot_id)}
-                              className="flex-1 rounded bg-cyan-500 px-2 py-1 font-semibold text-slate-950 hover:bg-cyan-400"
+                              className="rounded bg-cyan-500 px-2 py-1 font-semibold text-slate-950 hover:bg-cyan-400"
                             >
-                              Park (-1 slot)
+                              Park (-1)
                             </button>
                           )}
                           {isAvailable && (
@@ -289,13 +300,25 @@ export function ParkingMap({
                         </span>
                       )}
                     </div>
-                    <div className="mt-2 flex items-center gap-1 text-[11px] text-cyan-400">
+                    <div className="mt-2 flex items-center gap-2 text-[11px] text-cyan-400">
                       <Navigation className="h-3 w-3" />
-                      Click to focus pin
+                      <span>Click to focus pin</span>
                       {isBest && (
-                        <span className="ml-auto flex items-center gap-1 text-emerald-400">
+                        <span className="flex items-center gap-1 text-emerald-400">
                           <Zap className="h-3 w-3" /> Top Pick
                         </span>
+                      )}
+                      {isAvailable && onReserveLot && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onReserveLot(lot.lot_id, lot.name, lot.distance_m);
+                          }}
+                          className="ml-auto rounded-md bg-emerald-500/20 px-2 py-0.5 font-semibold text-emerald-300 hover:bg-emerald-500/30"
+                        >
+                          Reserve Slot
+                        </button>
                       )}
                     </div>
                   </div>

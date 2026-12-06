@@ -653,8 +653,21 @@ export function DriverDashboard(props: DriverDashboardProps) {
                           <div className="flex gap-2">
                             <Button
                               size="sm"
-                              variant="secondary"
+                              variant="emerald"
                               className="flex-1"
+                              onClick={() =>
+                                props.onReserveLot(
+                                  alt.lot.lot_id,
+                                  alt.lot.name,
+                                  alt.lot.distance_m,
+                                )
+                              }
+                            >
+                              Reserve Slot
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="secondary"
                               onClick={() => props.onOccupy(alt.lot.lot_id)}
                             >
                               Park Here
