@@ -2,7 +2,7 @@
 
 **Find Your Space. Park Smarter.** — A full-stack utility-based intelligent agent for urban parking discovery, Random Forest demand forecasting, real-time re-planning, and slot reservation.
 
-**Repository:** [https://github.com/Nishith-arch6/ParkSmart-AI](https://github.com/Nishith-arch6/ParkSmart-AI)
+**Repository:** [https://github.com/Nishith-arch6/ParkSmart-AI](https://github.com/Nishith-arch6/ParkSmart-AI) · **Project Report:** [PROJECT_REPORT.md](PROJECT_REPORT.md) · **Screenshots:** [docs/screenshots/](docs/screenshots/) & [screenshots/](screenshots/)
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)

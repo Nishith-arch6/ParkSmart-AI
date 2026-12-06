@@ -127,9 +127,11 @@ export function ReservationModal({
   const entryIso = useMemo(() => toSafeIso(entryDate, entryTime), [entryDate, entryTime]);
   const exitIso = useMemo(() => toSafeIso(exitDate, exitTime), [exitDate, exitTime]);
 
-  const loadSlots = useCallback(async () => {
+  const loadSlots = useCallback(async (opts?: { preserveError?: boolean }) => {
     setLoading(true);
-    setErrorMsg(null);
+    if (!opts?.preserveError) {
+      setErrorMsg(null);
+    }
     setUnavailableInventory(false);
     const hasValidWindow =
       entryIso !== null &&
@@ -238,7 +240,7 @@ export function ReservationModal({
       onBooked(booking);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Reservation failed.");
-      await loadSlots();
+      await loadSlots({ preserveError: true });
     } finally {
       setSubmitting(false);
     }
