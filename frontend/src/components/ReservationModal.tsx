@@ -220,8 +220,14 @@ export function ReservationModal({
       setErrorMsg("Please select valid entry and exit dates and times (exit must be after entry).");
       return;
     }
+    if (!vehicleNumber.trim()) {
+      setErrorMsg("Please enter your vehicle registration number.");
+      return;
+    }
     if (!selectedSlot) {
-      setErrorMsg("Please select an available parking slot compatible with your vehicle.");
+      setErrorMsg(
+        `No available ${vehicleType.toUpperCase()} slot is selected for this time window. Please select another slot, vehicle type, or time range.`,
+      );
       return;
     }
     setSubmitting(true);
@@ -231,7 +237,7 @@ export function ReservationModal({
         {
           slot_id: selectedSlot.slot_id,
           vehicle_type: vehicleType,
-          vehicle_number: vehicleNumber,
+          vehicle_number: vehicleNumber.trim().toUpperCase(),
           entry_time: entryIso,
           exit_time: exitIso,
         },
@@ -239,7 +245,24 @@ export function ReservationModal({
       );
       onBooked(booking);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Reservation failed.");
+      const msg = err instanceof Error ? err.message : "Reservation failed.";
+      const lower = msg.toLowerCase();
+      if (lower.includes("token") || lower.includes("expired") || lower.includes("unauthorized") || lower.includes("401")) {
+        onRequireAuth({
+          placeId,
+          distanceLabel,
+          etaLabel,
+          selectedSlotId,
+          vehicleType,
+          vehicleNumber,
+          entryDate,
+          entryTime,
+          exitDate,
+          exitTime,
+        });
+        return;
+      }
+      setErrorMsg(msg);
       await loadSlots({ preserveError: true });
     } finally {
       setSubmitting(false);
@@ -465,6 +488,18 @@ export function ReservationModal({
                     })}
                   </div>
                 )}
+                {!loading &&
+                  facilityData &&
+                  !facilityData.slots.some(
+                    (s) => s.available_for_window && s.vehicle_type === vehicleType,
+                  ) && (
+                    <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 text-xs text-amber-200">
+                      No available{" "}
+                      <span className="font-semibold uppercase">{vehicleType}</span> bays found in
+                      this facility for the selected time window. Try switching Vehicle Type or
+                      adjusting entry/exit times.
+                    </div>
+                  )}
               </div>
             </div>
 
@@ -548,7 +583,7 @@ export function ReservationModal({
                 <Button
                   className="w-full"
                   size="lg"
-                  disabled={submitting || !selectedSlot || durationHours <= 0}
+                  disabled={submitting}
                   onClick={() => void handleConfirm()}
                 >
                   {submitting ? (

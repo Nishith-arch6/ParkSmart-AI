@@ -780,7 +780,15 @@ export default function App() {
           onBooked={(booking) => {
             setReserveTarget(null);
             setConfirmedBooking(booking);
+            setMyBookings((prev) => [
+              booking,
+              ...prev.filter((b) => b.booking_id !== booking.booking_id),
+            ]);
             setRefreshSignal((s) => s + 1);
+            pushToast(
+              "success",
+              `Reservation ${booking.booking_id} confirmed for Slot ${booking.slot_number}.`,
+            );
             void refreshBookings();
             void runRecommendationCycle({ persist: false });
           }}
