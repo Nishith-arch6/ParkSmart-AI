@@ -222,11 +222,7 @@ function buildInfoWindowHtml(fac: DiscoveredFacility, scored?: RankedDiscoveredF
         <span><strong>Demand:</strong> ${fac.demand?.level ?? "—"}</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-        ${
-          fac.is_managed
-            ? `<button id="gm-book-btn-${fac.place_id}" style="flex:1;background:#10b981;color:#020617;border:none;border-radius:6px;padding:6px 8px;font-weight:700;cursor:pointer;">Book Now</button>`
-            : `<span style="background:#334155;color:#e2e8f0;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:600;">Online Booking Not Available</span>`
-        }
+        <button id="gm-book-btn-${fac.place_id}" style="flex:1;background:#10b981;color:#020617;border:none;border-radius:6px;padding:6px 8px;font-weight:700;cursor:pointer;">Book Now</button>
         <button id="gm-route-btn-${fac.place_id}" style="flex:1;background:#06b6d4;color:#020617;border:none;border-radius:6px;padding:6px 8px;font-weight:700;cursor:pointer;">
           Show Route
         </button>
@@ -843,7 +839,7 @@ export function SmartParkingMap({
                           <p className="text-[11px] text-slate-300">{fac.safety_note}</p>
                         )}
                         <div className="flex flex-wrap gap-1.5">
-                          {fac.is_managed && onReserveFacility ? (
+                          {onReserveFacility && (
                             <button
                               type="button"
                               onClick={() => onReserveFacility(fac)}
@@ -851,10 +847,6 @@ export function SmartParkingMap({
                             >
                               Book Now
                             </button>
-                          ) : (
-                            <span className="inline-flex items-center rounded-lg bg-slate-800 px-2 py-1 text-[10px] font-semibold text-slate-300">
-                              Online Booking Not Available
-                            </span>
                           )}
                           <button
                             type="button"
@@ -903,7 +895,7 @@ export function SmartParkingMap({
                   {selectedFacility.is_managed ? (
                     <Badge variant="default">Simulated Demonstration Inventory</Badge>
                   ) : (
-                    <Badge variant="slate">Online Booking Not Available</Badge>
+                    <Badge variant="default">Demo Bay Booking Ready</Badge>
                   )}
                 </div>
                 <h4 className="mt-1 truncate font-display text-sm font-bold text-white">
@@ -986,17 +978,17 @@ export function SmartParkingMap({
                 )}
               </div>
             ) : (
-              <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-slate-800 bg-slate-900/75 p-2.5 text-[11px] text-slate-300">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-2.5 text-[11px] text-cyan-100">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
                 <span>
-                  UNKNOWN live slot inventory (public/unmanaged spot). No fabricated slot numbers;
-                  use Directions or Report Availability.
+                  Click <strong>Book Now</strong> below to select a numbered bay (Car, 2-Wheeler,
+                  EV, or SUV) in demonstration inventory.
                 </span>
               </div>
             )}
 
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {selectedFacility.is_managed && onReserveFacility && (
+              {onReserveFacility && (
                 <Button
                   size="sm"
                   variant="emerald"

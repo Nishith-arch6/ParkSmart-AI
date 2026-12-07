@@ -328,6 +328,15 @@ export interface PendingBookingDraft {
   entryTime?: string;
   exitDate?: string;
   exitTime?: string;
+  facilityMeta?: {
+    name: string;
+    address: string;
+    area: string;
+    latitude: number;
+    longitude: number;
+    facilityType?: string;
+    pricePerHour?: number | null;
+  };
 }
 
 export type BookingStatus =

@@ -336,6 +336,22 @@ export const api = {
     if (params.exitTime) qs.set("exit_time", params.exitTime);
     return request<ManagedFacilitySlots>(`/api/facilities/slots?${qs.toString()}`);
   },
+  onboardFacility: (payload: {
+    place_id: string;
+    name: string;
+    address: string;
+    area: string;
+    latitude: number;
+    longitude: number;
+    facility_type?: string;
+    price_per_hour?: number | null;
+    entry_time?: string;
+    exit_time?: string;
+  }) =>
+    request<ManagedFacilitySlots>("/api/facilities/onboard", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   createReservation: (
     payload: {
       slot_id: number;

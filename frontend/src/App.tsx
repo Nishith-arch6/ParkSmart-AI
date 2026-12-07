@@ -539,6 +539,15 @@ export default function App() {
           : `${fac.straight_distance_m} m`,
         etaLabel: fac.route ? `${fac.route.eta_minutes} min ETA` : undefined,
         selectedSlotId: preselectedSlotId ?? null,
+        facilityMeta: {
+          name: fac.name,
+          address: fac.address,
+          area: fac.locality || "Bengaluru",
+          latitude: fac.latitude,
+          longitude: fac.longitude,
+          facilityType: fac.facility_type,
+          pricePerHour: fac.price_per_hour,
+        },
       },
       "explore",
     );

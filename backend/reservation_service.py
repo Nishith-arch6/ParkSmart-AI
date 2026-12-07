@@ -468,6 +468,98 @@ class ReservationService:
                 "slots": slot_items,
             }
 
+    def onboard_discovered_facility(
+        self,
+        *,
+        place_id: str,
+        name: str,
+        address: str,
+        area: str,
+        latitude: float,
+        longitude: float,
+        facility_type: str = "Public Parking Facility",
+        price_per_hour: float | None = None,
+        entry_time: str | None = None,
+        exit_time: str | None = None,
+    ) -> dict[str, Any]:
+        """Provision simulated demonstration bays for a discovered facility on demand."""
+        clean_pid = place_id.strip()
+        with self._lock, self.store.session() as sess:
+            existing = sess.scalar(
+                select(ParkingFacilityORM).where(ParkingFacilityORM.place_id == clean_pid)
+            )
+            if existing is None:
+                now_iso = _normalize_iso(datetime.now(timezone.utc))
+                is_inner = "inner" in facility_type.lower() or "street" in facility_type.lower()
+                base_rate = (
+                    float(price_per_hour)
+                    if price_per_hour is not None and price_per_hour > 0
+                    else (20.0 if is_inner else 30.0)
+                )
+                display_addr = address.strip() or f"{area}, Bengaluru"
+                if "simulated" not in display_addr.lower():
+                    display_addr = f"{display_addr} (Simulated Demo Bays)"
+                fac = ParkingFacilityORM(
+                    linked_lot_id=None,
+                    place_id=clean_pid,
+                    name=name.strip()[:255] or "Bengaluru Parking Facility",
+                    address=display_addr[:500],
+                    area=area.strip()[:120] or "Bengaluru",
+                    latitude=float(latitude),
+                    longitude=float(longitude),
+                    is_managed=True,
+                    is_simulated=True,
+                    is_open=True,
+                    created_at=now_iso,
+                )
+                sess.add(fac)
+                sess.flush()
+
+                mults = {"bike": 0.5, "car": 1.0, "ev": 1.1, "suv": 1.25}
+                for vtype, mult in mults.items():
+                    sess.add(
+                        ParkingTariffORM(
+                            facility_id=fac.facility_id,
+                            vehicle_type=vtype,
+                            hourly_rate=round(max(10.0, base_rate * mult), 2),
+                            updated_at=now_iso,
+                        )
+                    )
+
+                # Seed 12 numbered demonstration bays covering car, bike, ev, and suv
+                bay_specs = [
+                    ("P-01", "car", "OCCUPIED"),
+                    ("P-02", "car", "AVAILABLE"),
+                    ("P-03", "car", "AVAILABLE"),
+                    ("P-04", "car", "AVAILABLE"),
+                    ("B-05", "bike", "OCCUPIED"),
+                    ("B-06", "bike", "AVAILABLE"),
+                    ("B-07", "bike", "AVAILABLE"),
+                    ("EV-08", "ev", "AVAILABLE"),
+                    ("EV-09", "ev", "AVAILABLE"),
+                    ("S-10", "suv", "OCCUPIED"),
+                    ("S-11", "suv", "AVAILABLE"),
+                    ("S-12", "suv", "AVAILABLE"),
+                ]
+                for slot_num, vtype, st in bay_specs:
+                    rate = round(max(10.0, base_rate * mults[vtype]), 2)
+                    sess.add(
+                        ParkingSlotORM(
+                            facility_id=fac.facility_id,
+                            slot_number=slot_num,
+                            vehicle_type=vtype,
+                            status=st,
+                            hourly_price=rate,
+                            is_simulated=True,
+                            updated_at=now_iso,
+                        )
+                    )
+        res = self.get_facility_slots(
+            place_id=clean_pid, entry_time=entry_time, exit_time=exit_time
+        )
+        assert res is not None
+        return res
+
     def create_reservation(
         self,
         *,

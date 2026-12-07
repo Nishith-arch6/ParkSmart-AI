@@ -59,6 +59,7 @@ from backend.schemas import (
     DrivingRouteRequest,
     DrivingRouteResponse,
     FacilityAvailabilityUpdateRequest,
+    FacilityOnboardRequest,
     FeedbackRequest,
     FeedbackResponse,
     ForgotPasswordRequest,
@@ -914,6 +915,24 @@ def create_app(config_path: str | Path | None = None) -> FastAPI:
                 status_code=404,
                 detail="Individual slot inventory is only available for managed/connected facilities.",
             )
+        return ManagedFacilitySlotsResponse(**res)
+
+    @api.post("/api/facilities/onboard", response_model=ManagedFacilitySlotsResponse)
+    def onboard_discovered_facility(
+        payload: FacilityOnboardRequest,
+    ) -> ManagedFacilitySlotsResponse:
+        res = state.reservations.onboard_discovered_facility(
+            place_id=payload.place_id,
+            name=payload.name,
+            address=payload.address,
+            area=payload.area,
+            latitude=payload.latitude,
+            longitude=payload.longitude,
+            facility_type=payload.facility_type,
+            price_per_hour=payload.price_per_hour,
+            entry_time=payload.entry_time,
+            exit_time=payload.exit_time,
+        )
         return ManagedFacilitySlotsResponse(**res)
 
     @api.get("/api/bookings/my-bookings")

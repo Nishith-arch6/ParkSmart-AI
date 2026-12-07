@@ -974,23 +974,17 @@ export function ExploreBengaluru({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      {fac.is_managed ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectParking(fac.place_id, "list");
-                            onReserveFacility(fac);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold tracking-wide text-slate-950 shadow-sm hover:bg-emerald-400"
-                        >
-                          BOOK NOW
-                        </button>
-                      ) : (
-                        <span className="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300">
-                          Online Booking Not Available
-                        </span>
-                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectParking(fac.place_id, "list");
+                          onReserveFacility(fac);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold tracking-wide text-slate-950 shadow-sm hover:bg-emerald-400"
+                      >
+                        BOOK NOW
+                      </button>
                       <button
                         type="button"
                         onClick={(e) => {

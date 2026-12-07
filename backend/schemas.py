@@ -394,6 +394,21 @@ class ManagedFacilitySlotsResponse(BaseModel):
     slots: list[ParkingSlotSchema]
 
 
+class FacilityOnboardRequest(BaseModel):
+    """On-demand onboarding request to enable simulated bay booking on a discovered facility."""
+
+    place_id: str = Field(min_length=2, max_length=256)
+    name: str = Field(min_length=1, max_length=256)
+    address: str = "Bengaluru, Karnataka"
+    area: str = "Bengaluru"
+    latitude: float
+    longitude: float
+    facility_type: str = "Public Parking Facility"
+    price_per_hour: float | None = None
+    entry_time: str | None = None
+    exit_time: str | None = None
+
+
 class ReservationCreateRequest(BaseModel):
     """Reservation creation payload (payment deferred / optional)."""
 

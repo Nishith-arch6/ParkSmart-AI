@@ -146,6 +146,32 @@ export function ReservationModal({
       setFacilityData(data);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Could not load facility slots.";
+      const meta = initialDraft?.facilityMeta;
+      if (msg.toLowerCase().includes("managed") && meta) {
+        try {
+          const onboarded = await api.onboardFacility({
+            place_id: placeId,
+            name: meta.name,
+            address: meta.address,
+            area: meta.area,
+            latitude: meta.latitude,
+            longitude: meta.longitude,
+            facility_type: meta.facilityType,
+            price_per_hour: meta.pricePerHour,
+            entry_time: hasValidWindow ? (entryIso ?? undefined) : undefined,
+            exit_time: hasValidWindow ? (exitIso ?? undefined) : undefined,
+          });
+          setFacilityData(onboarded);
+          return;
+        } catch (onboardErr) {
+          setErrorMsg(
+            onboardErr instanceof Error
+              ? onboardErr.message
+              : "Could not initialize slots for this facility.",
+          );
+          return;
+        }
+      }
       if (msg.toLowerCase().includes("managed")) {
         setUnavailableInventory(true);
         setFacilityData(null);
@@ -155,7 +181,7 @@ export function ReservationModal({
     } finally {
       setLoading(false);
     }
-  }, [placeId, entryIso, exitIso]);
+  }, [placeId, entryIso, exitIso, initialDraft?.facilityMeta]);
 
   useEffect(() => {
     void loadSlots();
